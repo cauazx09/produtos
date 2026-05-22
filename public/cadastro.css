@@ -1,0 +1,331 @@
+/* Reset Universal */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Paleta Aurora Boreal & Vidro */
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.65);
+
+
+  --primary-accent: #00f2fe;
+  --secondary-accent: #4facfe;
+  --success-glow: #00ff88;
+  --danger-glow: #ff4949;
+
+
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-blur: blur(20px);
+
+  --shadow-dark: 0 20px 40px rgba(0, 0, 0, 0.3);
+
+  font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fundo Estilo Aurora Real */
+body {
+  min-height: 100vh;
+  padding: 60px 24px 100px;
+  line-height: 1.6;
+  background-color: #040714;
+
+  background-image:
+    radial-gradient(at 5% 5%, rgba(79, 172, 254, 0.12) 0px, transparent 40%),
+    radial-gradient(at 95% 20%, rgba(0, 242, 254, 0.1) 0px, transparent 40%),
+    radial-gradient(at 50% 80%, rgba(79, 172, 254, 0.08) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Cabeçalho da Página */
+header {
+  max-width: 1100px;
+  margin: 0 auto 40px;
+  text-align: left; /* Alinhado à esquerda para cara de Dashboard corporativo */
+}
+
+header h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  background: linear-gradient(180deg, #ffffff 30%, rgba(255, 255, 255, 0.6) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.15));
+}
+
+header p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  font-weight: 300;
+}
+
+/* Limitação do Layout */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Painéis de Vidro Reutilizáveis */
+.panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: 24px;
+  padding: 32px;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-dark), inset 0 0 20px rgba(255, 255, 255, 0.02);
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Linha sutil de reflexo luminoso */
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+/* Títulos de Seção */
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+/* Painel de Ações de Header (Sair / Mensagens) */
+.header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 32px; /* Mais fino que os outros */
+}
+
+/* Organização de Formulários Gerais */
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-row label {
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* Inputs Semi-Translúcidos Premium */
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.95rem;
+  color: #ffffff;
+  font-family: inherit;
+  transition: all 0.25s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  outline: none;
+  border-color: var(--primary-accent);
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+}
+
+/* Customização para a Linha de Busca */
+section:has(#searchInput) .form-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+section:has(#searchInput) input {
+  flex: 1; /* Faz a barra de busca ocupar o espaço restante */
+}
+
+/* Botões Reestilizados */
+button {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--secondary-accent) 0%, var(--primary-accent) 100%);
+  color: #040714;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
+  white-space: nowrap;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button.secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+/* Botão de Excluir dentro da Tabela (Gerado via JS) */
+button.danger {
+  background: rgba(255, 73, 73, 0.1);
+  color: var(--danger-glow);
+  border: 1px solid rgba(255, 73, 73, 0.2);
+  box-shadow: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+
+/* Botão de Editar dentro da Tabela (Gerado via JS) */
+button.edit {
+  background: rgba(0, 242, 254, 0.1);
+  color: var(--primary-accent);
+  border: 1px solid rgba(0, 242, 254, 0.2);
+  box-shadow: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  margin-right: 8px;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 242, 254, 0.35);
+}
+
+button.secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+button.danger:hover {
+  background: var(--danger-glow);
+  color: #040714;
+  box-shadow: 0 4px 12px rgba(255, 73, 73, 0.3);
+}
+
+button.edit:hover {
+  background: var(--primary-accent);
+  color: #040714;
+  box-shadow: 0 4px 12px rgba(0, 242, 254, 0.3);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Linha de botões inferior */
+.button-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* Tabelas */
+.panel style-table-container {
+  overflow-x: auto; /* Evita quebra em telas menores */
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 8px;
+}
+
+thead {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+th {
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+th:first-child { border-radius: 12px 0 0 0; }
+th:last-child { border-radius: 0 12px 0 0; }
+
+td {
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 0.95rem;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--primary-accent);
+}
+
+/* Sistema de Notificação Integrado */
+.message {
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: none; /* Controlado nativamente pelo JS */
+  align-items: center;
+}
+
+/* Estilo injetado via JS para sucessos */
+.message.success {
+  display: flex;
+  background: rgba(0, 255, 136, 0.06);
+  border: 1px solid rgba(0, 255, 136, 0.2);
+  color: var(--success-glow);
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.05);
+}
+
+/* Estilo injetado via JS para erros */
+.message.error {
+  display: flex;
+  background: rgba(255, 73, 73, 0.06);
+  border: 1px solid rgba(255, 73, 73, 0.2);
+  color: var(--danger-glow);
+  box-shadow: 0 0 15px rgba(255, 73, 73, 0.05);
+}
+
+/* Telas Maiores (Desktop) */
+@media (min-width: 768px) {
+  #productForm .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}

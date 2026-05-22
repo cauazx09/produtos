@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Produtos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="login-wrapper">
+    <header class="login-header">
+      <h1>Catálogo de Produtos</h1>
+      <p>Faça login para acessar o cadastro de produtos.</p>
+    </header>
+
+    <main class="login-container">
+      <div class="glass-card">
+        <div class="card-glow-line"></div>
+
+        <h2>Autenticação</h2>
+        <div id="message" class="message" style="display: none;"></div>
+
+        <form id="loginForm">
+          <div class="input-group">
+            <label for="email">E-mail</label>
+            <input id="email" type="email" placeholder="nome@empresa.com" required autocomplete="off" />
+          </div>
+
+          <div class="input-group">
+            <label for="password">Senha</label>
+            <input id="password" type="password" placeholder="••••••••" required />
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <span>Entrar</span>
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
